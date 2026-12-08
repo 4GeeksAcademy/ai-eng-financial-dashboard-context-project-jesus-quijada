@@ -68,8 +68,8 @@ export function ProfitPercentChart({ data, loading }: ProfitPercentChartProps) {
   return (
     <Card className="border-border/60">
       <CardHeader className="pb-4">
-        <CardTitle className="text-base font-semibold">Profit Margin %</CardTitle>
-        <CardDescription>Monthly profit as a percentage of total income</CardDescription>
+        <CardTitle className="text-base font-semibold">Profit Margin&nbsp;%</CardTitle>
+        <CardDescription>Monthly profit as percentage of total income</CardDescription>
       </CardHeader>
       <CardContent>
         {!hasData ? (
@@ -77,7 +77,9 @@ export function ProfitPercentChart({ data, loading }: ProfitPercentChartProps) {
             No data available to display
           </div>
         ) : (
-          <div aria-label="Profit margin percentage line chart showing monthly profit as a percentage of total income">
+          <figure>
+            <figcaption className="sr-only">Profit margin percentage line chart showing monthly profit as a percentage of total income throughout the year</figcaption>
+            <div aria-label="Line chart: Profit margin percentage monthly evolution">
             <ResponsiveContainer width="100%" height={280}>
             <LineChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" strokeOpacity={0.6} />
@@ -108,6 +110,8 @@ export function ProfitPercentChart({ data, loading }: ProfitPercentChartProps) {
               />
             </LineChart>
           </ResponsiveContainer>
+            </div>
+          </figure>
         )}
       </CardContent>
     </Card>
