@@ -33,12 +33,13 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   if (!active || !payload?.length) return null
   const value = payload[0]?.value ?? 0
   return (
-    <div className="rounded-lg border border-border bg-card px-4 py-3 shadow-lg text-sm">
+    <div className="rounded-lg border border-border bg-card px-4 py-3 shadow-lg text-sm" role="tooltip">
       <p className="font-semibold text-foreground mb-1">{label}</p>
       <div className="flex items-center gap-2">
         <span
           className="inline-block h-2 w-2 rounded-full"
           style={{ backgroundColor: 'var(--chart-profit)' }}
+          aria-hidden="true"
         />
         <span className="text-muted-foreground">Profit margin:</span>
         <span className="font-medium text-foreground ml-auto pl-4">{value.toFixed(1)}%</span>
@@ -94,7 +95,7 @@ export function ProfitPercentChart({ data, loading }: ProfitPercentChartProps) {
                 domain={['auto', 'auto']}
               />
               <ReferenceLine y={0} stroke="var(--color-border)" strokeDasharray="4 4" />
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={<CustomTooltip />} accessibilityLayer />
               <Line
                 type="monotone"
                 dataKey="profitPercent"

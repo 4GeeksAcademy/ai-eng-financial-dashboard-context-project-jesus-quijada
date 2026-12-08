@@ -33,11 +33,11 @@ interface CustomTooltipProps {
 function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   if (!active || !payload?.length) return null
   return (
-    <div className="rounded-lg border border-border bg-card px-4 py-3 shadow-lg text-sm">
+    <div className="rounded-lg border border-border bg-card px-4 py-3 shadow-lg text-sm" role="tooltip">
       <p className="font-semibold text-foreground mb-2">{label}</p>
       {payload.map((entry) => (
         <div key={entry.name} className="flex items-center gap-2 py-0.5">
-          <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
+          <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} aria-hidden="true" />
           <span className="text-muted-foreground capitalize">{entry.name}:</span>
           <span className="font-medium text-foreground ml-auto pl-4">{formatCurrency(entry.value)}</span>
         </div>
@@ -91,7 +91,7 @@ export function IncomeOutcomeChart({ data, loading }: IncomeOutcomeChartProps) {
                 tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
                 width={48}
               />
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={<CustomTooltip />} accessibilityLayer />
               <Legend
                 formatter={(value) => (
                   <span className="text-xs text-muted-foreground capitalize">{value}</span>
