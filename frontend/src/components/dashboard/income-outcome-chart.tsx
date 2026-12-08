@@ -75,7 +75,8 @@ export function IncomeOutcomeChart({ data, loading }: IncomeOutcomeChartProps) {
             No data available to display
           </div>
         ) : (
-          <ResponsiveContainer width="100%" height={280}>
+          <div aria-label="Income vs Outcome line chart showing monthly revenue and expenditure evolution">
+            <ResponsiveContainer width="100%" height={280}>
             <LineChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" strokeOpacity={0.6} />
               <XAxis
@@ -91,7 +92,7 @@ export function IncomeOutcomeChart({ data, loading }: IncomeOutcomeChartProps) {
                 tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
                 width={48}
               />
-              <Tooltip content={<CustomTooltip />} accessibilityLayer />
+              <Tooltip content={<CustomTooltip />} />
               <Legend
                 formatter={(value) => (
                   <span className="text-xs text-muted-foreground capitalize">{value}</span>
@@ -117,6 +118,7 @@ export function IncomeOutcomeChart({ data, loading }: IncomeOutcomeChartProps) {
               />
             </LineChart>
           </ResponsiveContainer>
+          </div>
         )}
       </CardContent>
     </Card>
